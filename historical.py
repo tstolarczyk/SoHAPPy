@@ -82,7 +82,7 @@ def historical():
 
 
 # ##----------------------------------------------------------------------------
-def plot_historical(ax, ddict, obs=None, **kwargs):
+def plot_historical(ax, ddict, obs=None, zshift=0, **kwargs):
     """
     Add z, Eiso from already detected GRBs
 
@@ -108,7 +108,7 @@ def plot_historical(ax, ddict, obs=None, **kwargs):
         data = ddict[target]
         if data["Observatory"] in obs or obs == "all":
             print(target)
-            ax.scatter(data["z"],
+            ax.scatter(data["z"] + zshift,
                        np.log10(data["Eiso"].value),
                        marker=data["marker"],
                        color=data["col"],
