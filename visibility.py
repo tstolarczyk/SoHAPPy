@@ -36,6 +36,7 @@ from astropy.coordinates import AltAz, SkyCoord, get_body, EarthLocation
 from astropy.table import Table
 from astropy.io import fits
 
+import grb_plot as grbp
 from observatory import xyz as obs_loc
 from niceprint import Log, t_str
 from niceplot import single_legend
@@ -1323,7 +1324,7 @@ class Visibility():
             # ##--------------------------
 
             # Altitude versus time
-            grb.plot_altitude(tobs, site=self.site, ax=ax[0])
+            grbp.plot_altitude(grb, tobs, site=self.site, ax=ax[0])
             ax[0].set_title(self.name + " - " + grb.t_trig.iso)
 
             # Minimal altitude
@@ -1343,7 +1344,7 @@ class Visibility():
             # ##--------------------------
             # ## Illustrative GRB flux
             # ##--------------------------
-            axx = grb.plot_flux(ax=ax[0].twinx())
+            axx = grbp.plot_flux(grb, ax=ax[0].twinx())
             axx.legend()
 
             # ##--------------------------
