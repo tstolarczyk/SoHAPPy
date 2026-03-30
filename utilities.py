@@ -16,6 +16,7 @@ import os
 import shutil
 import datetime
 import numpy as np
+import pandas as pd
 import matplotlib.pyplot as plt
 from astropy.time import Time
 
@@ -310,6 +311,68 @@ def backup_file(filename, folder=None, dbg=False):
     shutil.copy(filename, output_file)
     if dbg:
         print("   ----", filename, " copied to ", output_file())
+
+
+# ##---------------------------------------------------------------------------
+def get_idx(array, ref):
+    """
+    Return the index of the closest value to ref in an array.
+
+    Parameters
+    ----------
+    array : numpy array
+        Array of the same kind as ref.
+    ref : Astropy quantity
+        The reference value.
+
+    Returns
+    -------
+    idx : integer
+        The index in the array matching best the `ref` value.
+
+    """
+    idx = np.abs(array.to(ref.unit).value - ref.value).argmin()
+
+    return idx
+
+
+# ##---------------------------------------------------------------------------
+def objects_to_df(objs):
+    """
+    Convert a list of Class instance into a pandas dataframe.
+
+    Separate values and units. The column unit is the one from the first
+    instance an proper conversion is made to others if needed.
+    """
+    data = {}
+    units = {}
+
+    keys = vars(objs[0]).keys()
+
+    for key in keys:
+        values = [getattr(o, key) for o in objs]
+
+        if hasattr(values[0], "unit"):  # more flexible than isinstance
+            unit = values[0].unit
+            data[key] = [v.to(unit).value for v in values]
+            units[key] = unit
+            # print(key, data[key], units[key])
+        else:
+            data[key] = values
+
+    df = pd.DataFrame(data)
+
+    for col in units:
+        df[col].attrs["unit"] = units[col]
+        # print(col, units[col])
+
+    return df
+
+
+# ##---------------------------------------------------------------------------
+def show_df_units(df):
+    """Get the unit for a given member: grbs.Eiso.attrs["unit"]."""
+    return {col: df[col].attrs.get("unit") for col in df.columns}
 
 
 # ##---------------------------------------------------------------------------
