@@ -49,6 +49,7 @@ from configuration import Configuration
 from niceprint import Log, heading
 
 from grb import GammaRayBurst
+import grb_plot as grbp
 
 from timeslot import Slot
 from mcsim import MonteCarlo
@@ -269,7 +270,7 @@ def main():
                 grb.vis["South"].summary(grb.t_trig)
 
             if cf.show > 0:
-                grb.plot(pdf=pdf_out)
+                grbp.plot(grb, pdf=pdf_out)
             if cf.save_grb:
                 grb.write_to_bin(res_dir)
 
@@ -444,14 +445,14 @@ if __name__ == "__main__":
     # This is for development only
     if len(sys.argv[1:]) <= 1:
         print("------------------> Execute examples")
-        # sys.argv = ["", "-f", "1", "-c", "data/config_ref_1000.yaml"]
+        sys.argv = ["", "-f", "1", "-c", "data/config_ref_1000.yaml"]
 
         # A few sources
 
         # sys.argv = ["",
         #             "-c", "data/config_ref.yaml",
-        #             "-f",  "data/det3s/test_detected_00001_02000.json",
-        #             "--nsrc", "40", "-d", "1"]
+        #             "-f",  "data/det3s_ISM/combined_detected_00001_02000.json",
+        #             "--nsrc", "1", "-d", "1"]
         # sys.argv = ["",
         #             "-c", "data/config_ref.yaml",
         #             "-f", "1",
@@ -460,10 +461,10 @@ if __name__ == "__main__":
         #             "-c", "data/config_ref.yaml",
         #             "-f", "99991",
         #             "--nsrc", "1", "-d", "1", "-V", "strictmoonveto"]
-        sys.argv = ["",
-                    "-c", "data/config_ref.yaml",
-                    "-f", "180720B_CTAO",
-                    "--nsrc", "1", "-d", "1", "-V", "nomoonveto"]
+        # sys.argv = ["",
+        #             "-c", "data/config_ref.yaml",
+        #             "-f", "180720B_CTAO",
+        #             "--nsrc", "1", "-d", "1", "-V", "nomoonveto"]
         # sys.argv = ["",
         #             "-c", "data/config_ref_omega.yaml",
         #             "-f", "[54]",
