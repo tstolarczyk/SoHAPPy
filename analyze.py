@@ -199,10 +199,10 @@ class Analysis():
 
         Modify the current instance with new values.
         Compute and store :
-            * Significance values for all slices in the trials;
-            * Maximum significance reached for the GRB;
-            * Time of maximum significance, number of excess and bckg. events;
-            * Time to reach 3 or 5 sigma, number of excess and bckg. events.
+        * Significance values for all slices in the trials;
+        * Maximum significance reached for the GRB;
+        * Time of maximum significance, number of excess and bckg. events;
+        * Time to reach 3 or 5 sigma, number of excess and bckg. events.
 
         Returns
         -------
@@ -371,7 +371,7 @@ class Analysis():
                                      n_off=noff,
                                      alpha=self.alpha)
         sigma = wstat.sqrt_ts  # ? check
-        print(" >>>> sigma=", sigma)
+
         # Cumulate sigma and sigma squared values for each slice
         if len(self.sigma_mean) == 0:
             self.sigma_mean = np.zeros(len(self.slot.slices))
