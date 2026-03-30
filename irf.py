@@ -231,7 +231,7 @@ class IRF():
 
         Returns
         -------
-        IRF ojbect
+        inst: IRF object
             Initialise an IRF object with the obtained values.
 
         """
