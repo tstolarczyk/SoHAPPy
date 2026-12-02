@@ -38,7 +38,7 @@ history = {"190114C":
             "Eiso": 6.00E+53*u.erg,
             "t90": 49*u.s,
             "marker": "v",
-            "col": "red"},
+            "col": "tab:green"},
 
            "190829A":
            {"Observatory": "H.E.S.S.",
@@ -46,7 +46,7 @@ history = {"190114C":
             "Eiso": 2.00E+50*u.erg,
             "t90": 63*u.s,
             "marker": "<",
-            "col": "red"},
+            "col": "tab:green"},
 
            "080916C":
            {"Observatory": "Fermi/LAT",
@@ -54,7 +54,7 @@ history = {"190114C":
             "Eiso": 8.80E+54*u.erg,
             "t90": -1*u.s,
             "marker": "+",
-            "col": "tab:green"},
+            "col": "darkblue"},
 
            "090902B":
            {"Observatory": "Fermi/LAT",
@@ -62,7 +62,7 @@ history = {"190114C":
             "Eiso": 2.20E+52*u.erg,
             "t90": -1*u.s,
             "marker": "+",
-            "col": "tab:green"},
+            "col": "darkblue"},
 
            "130427A":
            {"Observatory": "Fermi/LAT",
@@ -70,7 +70,7 @@ history = {"190114C":
             "Eiso": 9.60E+53*u.erg,
             "t90": -1*u.s,
             "marker": "+",
-            "col": "tab:green"}
+            "col": "darkblue"}
            }
 
 __all__ = []
@@ -84,7 +84,7 @@ def historical():
 # ##----------------------------------------------------------------------------
 def plot_historical(ax, ddict, obs=None, zshift=0, **kwargs):
     """
-    Add z, Eiso from already detected GRBs
+    Add z, Eiso from already detected GRBs.
 
     Parameters
     ----------
@@ -101,15 +101,14 @@ def plot_historical(ax, ddict, obs=None, zshift=0, **kwargs):
         Current axis
 
     """
-
     ax = plt.gca() if ax is None else ax
 
     for target, _ in ddict.items():
         data = ddict[target]
         if data["Observatory"] in obs or obs == "all":
-            print(target)
+            # print(target)
             ax.scatter(data["z"] + zshift,
-                       np.log10(data["Eiso"].value),
+                       data["Eiso"].value,
                        marker=data["marker"],
                        color=data["col"],
                        label=target, **kwargs)
